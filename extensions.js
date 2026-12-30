@@ -112,21 +112,48 @@
     };
   }
 
+  const EYE_OPEN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const EYE_OFF = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+  function bindPwToggles(root) {
+    (root || document).querySelectorAll('[data-toggle-pw]').forEach((btn) => {
+      if (btn.dataset.pwBound) return;
+      btn.dataset.pwBound = '1';
+      btn.onclick = () => {
+        const inp = $(btn.dataset.togglePw);
+        if (!inp) return;
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        btn.innerHTML = show ? EYE_OFF : EYE_OPEN;
+        btn.setAttribute('aria-label', show ? 'הסתרת סיסמה' : 'הצגת סיסמה');
+        btn.title = show ? 'הסתרת סיסמה' : 'הצגת סיסמה';
+        inp.focus();
+      };
+    });
+  }
+
   function openChangePassword() {
     const d = $('dlg');
     d.classList.remove('wide');
+    const pwField = (id, label, ac) => `
+      <label for="${id}">${label}</label>
+      <div class="pw-wrap">
+        <input type="password" id="${id}" autocomplete="${ac}">
+        <button type="button" class="pw-eye" data-toggle-pw="${id}" aria-label="הצגת סיסמה" title="הצגת סיסמה">${EYE_OPEN}</button>
+      </div>`;
     d.innerHTML = `
       <h2>שינוי סיסמת אדמין</h2>
       <p>הסיסמה מגנה על הכניסה למערכת ועל הנתונים השמורים.</p>
-      <label>סיסמה נוכחית<input type="password" id="pw_old" autocomplete="current-password"></label>
-      <label>סיסמה חדשה (לפחות 4 תווים)<input type="password" id="pw_new" autocomplete="new-password"></label>
-      <label>אימות סיסמה חדשה<input type="password" id="pw_new2" autocomplete="new-password"></label>
+      ${pwField('pw_old', 'סיסמה נוכחית', 'current-password')}
+      ${pwField('pw_new', 'סיסמה חדשה (לפחות 4 תווים)', 'new-password')}
+      ${pwField('pw_new2', 'אימות סיסמה חדשה', 'new-password')}
       <p class="err" id="f_err" role="alert"></p>
       <div class="acts">
         <button class="b" id="f_ok">עדכון סיסמה</button>
         <button class="b o" id="f_no">ביטול</button>
       </div>
     `;
+    bindPwToggles(d);
     $('f_no').onclick = () => d.close();
     $('f_ok').onclick = async () => {
       const o = $('pw_old').value;
@@ -1061,9 +1088,11 @@
 
   // ---- Wire up buttons & export hooks ----
   function wireButtons() {
+    bindPwToggles(document);
     if ($('btnReports')) $('btnReports').onclick = openReportsModal;
     if ($('btnPass')) $('btnPass').onclick = openChangePassword;
     if ($('btnLogout')) $('btnLogout').onclick = doLogout;
+    if ($('btnLogoutSetup')) $('btnLogoutSetup').onclick = doLogout;
     if ($('btnFixed')) $('btnFixed').onclick = () => openFixedExpensesModal(null);
     if ($('btnAddPdc')) $('btnAddPdc').onclick = () => openAddPdcModal(1);
     if ($('btnAddSup')) $('btnAddSup').onclick = () => openSupplierModal(null);
