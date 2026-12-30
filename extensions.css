@@ -1,0 +1,287 @@
+/* Extensions styling for Vaad Bayit — Login Gate, Modals, Panels, Reports & Print PDF */
+#authGate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--bg);
+}
+#authGate[hidden] {
+  display: none !important;
+}
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--wall, var(--bg));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px 24px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+.auth-card h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+.auth-card p {
+  margin: 0 0 16px;
+  color: var(--mute);
+  font-size: 15px;
+}
+.auth-card .b {
+  width: 100%;
+  margin-top: 14px;
+}
+.auth-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--act) 14%, transparent);
+  color: var(--act);
+  margin-bottom: 10px;
+}
+
+.hdr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+.hdr-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--mute);
+}
+.hdr-sub b {
+  color: var(--ink);
+}
+.hdr-sub .warn-val {
+  color: #b91c1c;
+}
+
+.ext-panel {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.ext-panel .hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.ext-panel h2 {
+  margin: 0;
+  font-size: 21px;
+}
+.ext-pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 99px;
+  margin-inline-start: 6px;
+}
+.ext-pill.pending {
+  background: color-mix(in srgb, #d97706 16%, transparent);
+  color: #b45309;
+}
+.ext-pill.deposited {
+  background: color-mix(in srgb, var(--tree) 16%, transparent);
+  color: var(--tree);
+}
+.ext-pill.bounced {
+  background: color-mix(in srgb, #b91c1c 16%, transparent);
+  color: #b91c1c;
+}
+
+/* Post-dated check rows inside payment dialog */
+.pdc-box {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--wall) 55%, var(--bg));
+}
+.pdc-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr 0.9fr auto;
+  gap: 8px;
+  align-items: end;
+  margin-top: 8px;
+}
+.pdc-row label {
+  margin-top: 0;
+  font-size: 13px;
+}
+.pdc-row input {
+  padding: 7px 8px;
+  font-size: 14px;
+}
+.pdc-rm {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: #b91c1c;
+  cursor: pointer;
+  padding: 7px 10px;
+  font-weight: 700;
+}
+
+/* Months grid for fixed expenses */
+.months-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+.months-grid label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.months-grid input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+/* Wide dialog for reports & managers */
+dialog.wide {
+  max-width: 860px;
+  width: calc(100% - 24px);
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.tabs button {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 600;
+}
+.tabs button.active {
+  background: var(--act);
+  border-color: var(--act);
+  color: var(--onAct);
+}
+
+/* Report sheet (screen + PDF) */
+.rep-sheet {
+  background: #ffffff;
+  color: #1c1917;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  margin-top: 14px;
+  direction: rtl;
+  font-family: 'Rubik', system-ui, sans-serif;
+}
+.rep-sheet h3 {
+  margin: 18px 0 8px;
+  font-size: 16px;
+  color: #1c1917;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 4px;
+}
+.rep-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 2px solid #2d6a4f;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+.rep-head h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #1b4332;
+}
+.rep-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.rep-kpi {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.rep-kpi span {
+  display: block;
+  font-size: 12px;
+  color: #475569;
+}
+.rep-kpi strong {
+  display: block;
+  font-size: 17px;
+  margin-top: 3px;
+  color: #0f172a;
+}
+.rep-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.rep-table th,
+.rep-table td {
+  border: 1px solid #e2e8f0;
+  padding: 6px 8px;
+  text-align: right;
+}
+.rep-table th {
+  background: #f1f5f9;
+  font-weight: 700;
+}
+.rep-table tr.tot td {
+  background: #ecfdf5;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .pdc-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .months-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media print {
+  body > *:not(#printArea) {
+    display: none !important;
+  }
+  #printArea {
+    display: block !important;
+  }
+  .rep-sheet {
+    border: none;
+    padding: 0;
+  }
+}
