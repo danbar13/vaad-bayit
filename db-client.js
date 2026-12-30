@@ -3,8 +3,8 @@
 // When unconfigured, falls back cleanly to localStorage so the app works offline too.
 (function () {
   window.VAAD_CONFIG = window.VAAD_CONFIG || {
-    supabaseUrl: '',
-    supabaseKey: '',
+    supabaseUrl: 'https://zlxhxfsmyrjtwfxiwxpi.supabase.co',
+    supabaseKey: 'sb_publishable_TdaSSuPZh7xeb-aY7g4CiQ_9y9o8_8A',
   };
 
   const PREFIX = 'vaad_bayit_db_v2:';
@@ -40,13 +40,16 @@
 
   async function rpc(fnName, params) {
     const url = window.VAAD_CONFIG.supabaseUrl.replace(/\/+$/, '') + '/rest/v1/rpc/' + fnName;
+    const headers = {
+      'Content-Type': 'application/json',
+      apikey: window.VAAD_CONFIG.supabaseKey,
+    };
+    if (window.VAAD_CONFIG.supabaseKey.startsWith('eyJ')) {
+      headers.Authorization = 'Bearer ' + window.VAAD_CONFIG.supabaseKey;
+    }
     const res = await fetch(url, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        apikey: window.VAAD_CONFIG.supabaseKey,
-        Authorization: 'Bearer ' + window.VAAD_CONFIG.supabaseKey,
-      },
+      headers,
       body: JSON.stringify(params || {}),
     });
     if (!res.ok) {
