@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><title>ועד הבית</title>
-<link rel="stylesheet" href="extensions.css">
 <script src="db-client.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 <script src="extensions.js" defer></script>
 <meta name="claude:search" content="A Hebrew tool for whoever runs an Israeli apartment building's committee. A drawing of the building shows every flat as a window: an open shutter means the monthly fee was paid, a closed one means it was not. Tracks part payments, debts, shared expenses and the cash balance, and writes a reminder and a monthly summary to paste in WhatsApp. Also known as: vaad bayit, HOA fee tracker, ניהול ועד בית, גביית ועד בית.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a5dcf2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#142c44" media="(prefers-color-scheme: dark)">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a24);--ink:light-dark(#12303f,#eaf3f7);--mute:light-dark(#4d6672,#a5bac4);--line:light-dark(#d3e0e6,#2b3f4d);--sky:light-dark(#a5dcf2,#142c44);--wall:light-dark(#fff,#33495a);--edge:light-dark(#c3d5dd,#223543);--shut:light-dark(#4f7f92,#5d7d8f);--slat:light-dark(#3d6a7c,#4a6879);--room:light-dark(#fdd97b,#ffd970);--act:light-dark(#b0124f,#ff8db5);--onAct:light-dark(#fff,#3a0419);--tree:light-dark(#2f8a57,#1f6040)}
@@ -46,7 +47,9 @@ li strong,small{overflow-wrap:anywhere}
 .rem{width:100%}.rem .paper{margin-bottom:10px}.rem .do,.msg .do{display:flex;flex-wrap:wrap;gap:8px}a.b{display:inline-flex;align-items:center;text-decoration:none}
 #cols>div{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}#cols h3{margin:0}#cols p{color:var(--mute)}#cols .do{flex-wrap:wrap}
 .hist li{grid-template-columns:1fr auto}.hist{max-height:300px;overflow:auto;margin-top:12px}.flats .ask{grid-template-columns:1fr;gap:6px;padding:2px 0 12px}dialog .hint2{color:var(--mute);margin-top:10px;font-size:15px}#f_to{white-space:pre-line}#f_to:empty,dialog .hint2:empty{display:none}.hist li>div:last-child{text-align:end}dialog h3{margin:20px 0 0;font-size:18px}dialog textarea{width:100%;margin-top:12px;border:1px solid var(--mute);border-radius:8px;background:var(--bg);padding:10px 12px}
-</style></head><body>
+</style>
+<link rel="stylesheet" href="extensions.css">
+</head><body>
 <div id="authGate" hidden><div class="auth-shell">
 <section class="auth-hero">
 <div class="auth-brand"><div class="auth-logo" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h.01"/><path d="M15 9h.01"/><path d="M9 13h.01"/><path d="M15 13h.01"/><path d="M10 21v-4h4v4"/></svg></div><div><div class="auth-brand-title">ועד הבית</div><div class="auth-brand-sub">מערכת ניהול חכמה לבניין המשותף</div></div></div>

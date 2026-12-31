@@ -884,7 +884,7 @@
         </div>
 
         <h3>סיכום חודשי (הכנסות מול הוצאות)</h3>
-        <table class="rep-table">
+        <div class="rep-table-wrap"><table class="rep-table">
           <thead>
             <tr>
               <th>חודש</th>
@@ -917,12 +917,12 @@
               <td>${sh(rep.closeBal)}</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>פירוט הוצאות לפי מקבל תשלום ומהות השירות</h3>
         ${
           rep.byPayee.length
-            ? `<table class="rep-table">
+            ? `<div class="rep-table-wrap"><table class="rep-table">
                 <thead><tr><th>ספק / מהות שירות</th><th>סכום מצטבר</th></tr></thead>
                 <tbody>
                   ${rep.byPayee
@@ -930,14 +930,14 @@
                     .join('')}
                   <tr class="tot"><td>סה״כ הוצאות</td><td>${sh(rep.totExp)}</td></tr>
                 </tbody>
-              </table>`
+              </table></div>`
             : '<p style="font-size:13px;color:#64748b">לא נרשמו הוצאות בתקופה זו.</p>'
         }
 
         ${
           EXT.suppliers.length
             ? `<h3>מצב חובות הבניין לספקים</h3>
-               <table class="rep-table">
+               <div class="rep-table-wrap"><table class="rep-table">
                  <thead><tr><th>ספק</th><th>מהות החוב</th><th>מקור</th><th>סכום מקורי</th><th>יתרה לתשלום</th></tr></thead>
                  <tbody>
                    ${EXT.suppliers
@@ -952,7 +952,7 @@
                      )
                      .join('')}
                  </tbody>
-               </table>`
+               </table></div>`
             : ''
         }
       </div>
